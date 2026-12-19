@@ -1,4 +1,4 @@
-# Notepad++ Mac
+# Notepad++ for Mac
 
 A Notepad++-style text and code editor for macOS (Apple Silicon), with Claude built in.
 
