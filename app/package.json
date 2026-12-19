@@ -1,0 +1,120 @@
+{
+  "name": "notepad-pp-mac",
+  "productName": "Notepad++ Mac",
+  "version": "1.0.0",
+  "description": "A Notepad++-style text and code editor for macOS, with Claude built in.",
+  "main": "dist/main.js",
+  "author": "Notepad++ Mac",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "typecheck": "tsc --noEmit -p .",
+    "dist": "node build.mjs && electron-builder --mac --arm64",
+    "dist:universal": "node build.mjs && electron-builder --mac --universal"
+  },
+  "build": {
+    "appId": "ai.notepadpp.mac",
+    "productName": "Notepad++ Mac",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "txt",
+          "md",
+          "log",
+          "ini",
+          "cfg",
+          "conf",
+          "json",
+          "xml",
+          "yaml",
+          "yml",
+          "csv",
+          "tsv"
+        ],
+        "name": "Text",
+        "role": "Editor"
+      },
+      {
+        "ext": [
+          "js",
+          "ts",
+          "jsx",
+          "tsx",
+          "py",
+          "c",
+          "h",
+          "cpp",
+          "hpp",
+          "cs",
+          "java",
+          "go",
+          "rs",
+          "rb",
+          "php",
+          "html",
+          "css",
+          "sh",
+          "sql",
+          "lua",
+          "pl",
+          "swift",
+          "kt",
+          "r",
+          "m"
+        ],
+        "name": "Source code",
+        "role": "Editor"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/merge": "^6.13.0",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "@replit/codemirror-minimap": "^0.5.2",
+    "@types/node": "^26.6.12",
+    "chardet": "^2.2.0",
+    "dompurify": "^3.5.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "iconv-lite": "^0.7.3",
+    "marked": "^18.4.2",
+    "typescript": "^7.1.2"
+  }
+}

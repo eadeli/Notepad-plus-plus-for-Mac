@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; script-src 'self'; font-src 'self' data:;" />
+  <title>Notepad++ Mac</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toolbar"></div>
+  <div id="main">
+    <div id="sidebar" class="hidden">
+      <div class="panel-head"><span id="side-title"></span><button id="side-close" title="Close">×</button></div>
+      <div id="side-body"></div>
+    </div>
+    <div id="side-splitter" class="splitter hidden"></div>
+    <div id="center">
+      <div id="editor-area">
+        <div id="panes"></div>
+      </div>
+      <div id="bottom-splitter" class="splitter-h hidden"></div>
+      <div id="bottom" class="hidden">
+        <div class="panel-head"><span id="bottom-title"></span>
+          <span class="spacer"></span>
+          <button id="results-clear" title="Clear all results">Clear</button>
+          <button id="run-kill" title="Stop the running command">Stop</button>
+          <button id="bottom-close" title="Close">×</button>
+        </div>
+        <div id="results" class="hidden"></div>
+        <div id="runout" class="hidden"><pre id="runout-text"></pre></div>
+      </div>
+    </div>
+    <div id="preview" class="hidden">
+      <div class="panel-head"><span>Markdown Preview</span><button id="preview-close">×</button></div>
+      <div id="preview-body" class="markdown"></div>
+    </div>
+    <div id="claude-splitter" class="splitter hidden"></div>
+    <div id="claude" class="hidden"></div>
+  </div>
+  <div id="statusbar">
+    <span id="sb-lang" class="sb" title="Click to change language"></span>
+    <span id="sb-length" class="sb" title="Double-click for Summary"></span>
+    <span id="sb-pos" class="sb" title="Double-click to Go To"></span>
+    <span id="sb-eol" class="sb" title="Click to convert line endings"></span>
+    <span id="sb-enc" class="sb" title="Click to change encoding"></span>
+    <span id="sb-ovr" class="sb" title="Click to toggle insert/overwrite"></span>
+  </div>
+  <div id="flash"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
