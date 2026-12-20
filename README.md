@@ -17,7 +17,7 @@ A Notepad++-style text and code editor for macOS (Apple Silicon), with Claude bu
 
 Requires a Mac with Apple Silicon (M1 or later).
 
-1. Download [**Notepad++.Mac-1.0.0-arm64.dmg**](https://github.com/eadeli/Notepad-plus-plus-for-Mac/releases/download/v1.0.0/Notepad++.Mac-1.0.0-arm64.dmg) from the [latest release](https://github.com/eadeli/Notepad-plus-plus-for-Mac/releases/latest) (a `.zip` is there too).
+1. Download [**Notepad++.Mac-1.0.1-arm64.dmg**](https://github.com/eadeli/Notepad-plus-plus-for-Mac/releases/download/v1.0.1/Notepad++.Mac-1.0.1-arm64.dmg) from the [latest release](https://github.com/eadeli/Notepad-plus-plus-for-Mac/releases/latest) (a `.zip` is there too).
 2. Open the DMG and drag **Notepad++ Mac** to Applications.
 3. The app isn't notarized by Apple, so macOS blocks the first launch. Use any one of these:
    - Right-click (or Control-click) the app in Applications and choose **Open**, then **Open** again.

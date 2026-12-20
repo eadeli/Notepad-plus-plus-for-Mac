@@ -436,9 +436,12 @@ export class App {
           h("span", { class: `tab-state ${dirty ? "unsaved" : "saved"}` }, icon || ""),
           h("span", { class: "tab-name" }, this.displayName(d)),
           d.pinned ? h("span", { class: "tab-pin", title: "Unpin", onclick: (e: Event) => { e.stopPropagation(); d.pinned = false; this.renderTabs(p); } }, "📌") : null,
-          s.tabCloseButton ? h("span", { class: "tab-close", title: "Close", onclick: (e: Event) => { e.stopPropagation(); this.closeDoc(id, p.idx); } }, "×") : null,
+          s.tabCloseButton ? h("span", { class: "tab-close", title: "Close", draggable: "false", onclick: (e: Event) => { e.stopPropagation(); e.preventDefault(); this.closeDoc(id, p.idx); } }, "×") : null,
         );
         tab.addEventListener("mousedown", (e) => {
+          // Pressing on the close/pin buttons must not re-render the tab bar
+          // (activate() rebuilds it), or the button is gone before "click" fires.
+          if (e.button === 0 && (e.target as Element).closest?.(".tab-close, .tab-pin")) { e.preventDefault(); return; }
           if (e.button === 1) { e.preventDefault(); this.closeDoc(id, p.idx); }
           else if (e.button === 0) this.activate(id, p.idx);
         });

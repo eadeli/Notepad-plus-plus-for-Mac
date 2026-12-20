@@ -377,7 +377,17 @@ function selfTest(w: BrowserWindow) {
     setTimeout(async () => {
       try {
         const script = fs.readFileSync(process.env.NPP_SELFTEST!, "utf-8");
-        const r = await w.webContents.executeJavaScript(script);
+        let r = await w.webContents.executeJavaScript(script);
+        // A test can ask for a real mouse click: return { __click: {x, y}, __then: "<script>" }.
+        while (r && r.__click) {
+          const { x, y } = r.__click;
+          w.webContents.sendInputEvent({ type: "mouseMove", x, y });
+          w.webContents.sendInputEvent({ type: "mouseDown", x, y, button: "left", clickCount: 1 });
+          await new Promise((res) => setTimeout(res, 80));
+          w.webContents.sendInputEvent({ type: "mouseUp", x, y, button: "left", clickCount: 1 });
+          await new Promise((res) => setTimeout(res, 400));
+          r = await w.webContents.executeJavaScript(r.__then);
+        }
         console.log("SELFTEST_RESULT", JSON.stringify(r, null, 1));
       } catch (e) { console.log("SELFTEST_ERROR", e); }
       const img = await w.webContents.capturePage();

@@ -1,7 +1,7 @@
 {
   "name": "notepad-pp-mac",
   "productName": "Notepad++ Mac",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Notepad++-style text and code editor for macOS, with Claude built in.",
   "main": "dist/main.js",
   "author": "Notepad++ Mac",
